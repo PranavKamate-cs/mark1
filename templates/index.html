@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Virtual Paint Studio</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Local gesture canvas</p>
+        <h1>Virtual Paint Studio</h1>
+        <p class="lede">
+          A browser-based drawing surface powered by MediaPipe-style gesture commands.
+          Zoom has been removed, and every stable hand gesture now maps to a single clear action.
+        </p>
+      </div>
+      <div class="hero-metrics">
+        <article class="metric">
+          <span class="metric-label">Mode</span>
+          <strong id="modeText">Starting...</strong>
+        </article>
+        <article class="metric">
+          <span class="metric-label">Stable Gesture</span>
+          <strong id="stableGesture">None</strong>
+        </article>
+        <article class="metric accent">
+          <span class="metric-label">Last Command</span>
+          <strong id="lastCommand">Waiting for camera input.</strong>
+        </article>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="video-panel">
+        <img id="videoStream" src="/video_feed" alt="Virtual paint webcam feed">
+      </div>
+      <aside class="sidebar">
+        <div class="card">
+          <h2>Live State</h2>
+          <dl class="state-list">
+            <div><dt>Status</dt><dd id="statusText">Loading...</dd></div>
+            <div><dt>Tool</dt><dd id="toolText">Pen</dd></div>
+            <div><dt>Color</dt><dd><span id="colorSwatch"></span><span id="colorText">Ruby</span></dd></div>
+            <div><dt>Brush</dt><dd id="brushText">22px</dd></div>
+            <div><dt>Eraser</dt><dd id="eraserText">48px</dd></div>
+            <div><dt>Raw Gesture</dt><dd id="rawGesture">None</dd></div>
+          </dl>
+        </div>
+
+        <div class="card">
+          <h2>Gesture Command Set</h2>
+          <div class="command-grid">
+            {% for command in commands %}
+            <article class="command">
+              <p class="command-gesture">{{ command.label }}</p>
+              <h3>{{ command.command }}</h3>
+              <p>{{ command.detail }}</p>
+            </article>
+            {% endfor %}
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
